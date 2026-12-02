@@ -14,15 +14,10 @@ jobs:
           version: '8.10'
       - name: Installing rosette
         run: raco pkg install --auto rosette
-      - name: Installing cmake
-        run: sudo apt install cmake
-      - name: Compiling boolector
-        run: git clone https://github.com/boolector/boolector; cd boolector; ./contrib/setup-lingeling.sh
-      - name: Compiling Lingeling
-        run: cd boolector; ./contrib/setup-lingeling.sh
-      - name: Compiling BTOR2Tools
-        run: cd boolector; ./contrib/setup-btor2tools.sh
-      - name: Compiling Boolector
-        run: cd boolector; ./configure.sh && cd build && make && sudo make install
-      - name: Testing racket-vcd
+      - name: Installing bitwuzla
+        run: |
+          wget https://github.com/bitwuzla/bitwuzla/releases/download/0.11.0/Bitwuzla-Linux-x86_64-static.zip
+          unzip Bitwuzla-Linux-x86_64-static.zip
+          sudo install -m 755 Bitwuzla-Linux-x86_64-static/bin/bitwuzla /usr/local/bin/bitwuzla
+      - name: Run verification
         run: racket riscv.rkt 3 --fail-fast

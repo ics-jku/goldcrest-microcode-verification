@@ -7,16 +7,14 @@
 
 (output-smt #f)
 
-(require rosette/solver/smt/boolector)
-(require rosette/solver/smt/cvc4)
-(require rosette/solver/smt/z3)
+(require rosette/solver/smt/bitwuzla)
 
 (rv-verify
   #:name "ADD"
   #:init-pc ADD-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (bvadd val-immi val-src1))))
@@ -27,7 +25,7 @@
   #:init-pc ADDI-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (bvadd val-immi val-src1))))
@@ -38,7 +36,7 @@
   #:init-pc LB-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (verify-memory res) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (verify-result res) (bvadd val-immi val-src1))))
@@ -49,7 +47,7 @@
   #:init-pc LH-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (verify-memory res) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (verify-result res) (bvadd val-immi val-src1))))
@@ -60,7 +58,7 @@
   #:init-pc LW-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (verify-memory res) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (verify-result res) (bvadd val-immi val-src1))))
@@ -71,7 +69,7 @@
   #:init-pc LBU-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (verify-memory res) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (verify-result res) (bvadd val-immi val-src1))))
@@ -82,7 +80,7 @@
   #:init-pc LBU-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (verify-memory res) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (verify-result res) (bvadd val-immi val-src1))))
@@ -93,7 +91,7 @@
   #:init-pc SB-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (verify-memory res) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (verify-result res) (bvadd val-immi val-src1))))
@@ -104,7 +102,7 @@
   #:init-pc SH-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (verify-memory res) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (verify-result res) (bvadd val-immi val-src1))))
@@ -115,7 +113,7 @@
   #:init-pc SW-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (verify-memory res) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (verify-result res) (bvadd val-immi val-src1))))
@@ -126,7 +124,7 @@
   #:init-pc SUB-PC
   #:fuel 2
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (bvsub val-src1 val-immi))))
@@ -137,7 +135,7 @@
   #:init-pc AUIPC-PC
   #:fuel 8
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (bvadd val-rvpc val-immi))))
@@ -148,7 +146,7 @@
   #:init-pc LUI-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (bvadd val-immi val-src1))))
@@ -159,7 +157,7 @@
   #:init-pc JAL-PC
   #:fuel 8
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc val-immi))
                 (eq? (list-ref res 1) (bvadd val-rvpc (bv 4 XLEN)))))
@@ -171,7 +169,7 @@
   #:init-pc JALR-PC
   #:fuel (+ 23 (* 4 XLEN))
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
           (and 
 			(eq? (list-ref (list-ref res 0) 1) (bvand (bvadd val-src1 val-immi) (bvnot (bv 1 XLEN))))
@@ -185,7 +183,7 @@
   #:init-pc BEQ-PC
   #:fuel 9
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (if (bveq val-src1 val-src2)
                (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc val-immi))
@@ -197,7 +195,7 @@
   #:init-pc BNE-PC
   #:fuel 9
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (if (bveq val-src1 val-src2)
                (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
@@ -209,7 +207,7 @@
   #:init-pc BLT-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (if (bvslt val-src1 val-src2)
                (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc val-immi))
@@ -221,7 +219,7 @@
   #:init-pc BLTU-PC
   #:fuel 9
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (if (bvult val-src1 val-src2)
                (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc val-immi))
@@ -233,7 +231,7 @@
   #:init-pc BGE-PC
   #:fuel 4
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (if (bvsge val-src1 val-src2)
                (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc val-immi))
@@ -245,7 +243,7 @@
   #:init-pc BGEU-PC
   #:fuel 9
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (if (bvuge val-src1 val-src2)
                (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc val-immi))
@@ -257,7 +255,7 @@
   #:init-pc SLTI-PC
   #:fuel 6
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (if (bvslt val-src1 val-immi) (bv 1 XLEN) (bv 0 XLEN)))))
@@ -268,7 +266,7 @@
   #:init-pc SLTIU-PC
   #:fuel 13
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (if (bvult val-src1 val-immi) (bv 1 XLEN) (bv 0 XLEN)))))
@@ -279,7 +277,7 @@
   #:init-pc SLLI-PC
   #:fuel (+ (* 4 XLEN) 7)
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (bvshl val-src1 val-immi))))
@@ -292,7 +290,7 @@
   #:init-pc SRLI-PC
   #:fuel (+ (* 14 XLEN) 10)
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (bvlshr val-src1 val-immi))))
@@ -305,7 +303,7 @@
   #:init-pc SRAI-PC
   #:fuel (+ (* 14 XLEN) 13)
   #:microcode microcode
-  #:solver (boolector)
+  #:solver (bitwuzla)
   #:spec (λ (res)
            (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                 (eq? (list-ref res 1) (bvashr val-src1 val-immi))))
@@ -318,7 +316,7 @@
  #:init-pc XORI-PC
  #:fuel (+ 6 (* 15 XLEN))
  #:microcode microcode
- #:solver (boolector)
+ #:solver (bitwuzla)
  #:spec (λ (res)
           (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                (eq? (list-ref res 1) (bvxor val-src1  val-immi))))
@@ -329,7 +327,7 @@
  #:init-pc ANDI-PC
  #:fuel (+ 6 (* 15 XLEN))
  #:microcode microcode
- #:solver (boolector)
+ #:solver (bitwuzla)
  #:spec (λ (res)
           (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                (eq? (list-ref res 1) (bvand val-src1 val-immi))))
@@ -340,7 +338,7 @@
  #:init-pc ORI-PC
  #:fuel (+ 6 (* 15 XLEN))
  #:microcode microcode
- #:solver (boolector)
+ #:solver (bitwuzla)
  #:spec (λ (res)
           (and (eq? (list-ref (list-ref res 0) 1) (bvadd val-rvpc (bv 4 XLEN)))
                (eq? (list-ref res 1) (bvor val-src1 val-immi))))
