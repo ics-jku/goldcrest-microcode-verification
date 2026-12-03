@@ -133,7 +133,7 @@
  (rv-verify
   #:name "AUIPC"
   #:init-pc AUIPC-PC
-  #:fuel 8
+  #:fuel 4
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -167,7 +167,7 @@
  (rv-verify
   #:name "JALR"
   #:init-pc JALR-PC
-  #:fuel (+ 23 (* 4 XLEN))
+  #:fuel (+ 11 (* 4 XLEN))
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -181,7 +181,7 @@
  (rv-verify
   #:name "BEQ"
   #:init-pc BEQ-PC
-  #:fuel 9
+  #:fuel 6
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -193,7 +193,7 @@
  (rv-verify
   #:name "BNE"
   #:init-pc BNE-PC
-  #:fuel 9
+  #:fuel 6
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -217,7 +217,7 @@
  (rv-verify
   #:name "BLTU"
   #:init-pc BLTU-PC
-  #:fuel 9
+  #:fuel 7
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -241,7 +241,7 @@
  (rv-verify
   #:name "BGEU"
   #:init-pc BGEU-PC
-  #:fuel 9
+  #:fuel 7
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -253,7 +253,7 @@
  (rv-verify
   #:name "SLTI"
   #:init-pc SLTI-PC
-  #:fuel 6
+  #:fuel 4
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -264,7 +264,7 @@
  (rv-verify
   #:name "SLTIU"
   #:init-pc SLTIU-PC
-  #:fuel 13
+  #:fuel 9
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -275,7 +275,7 @@
  (rv-verify
   #:name "SLLI"
   #:init-pc SLLI-PC
-  #:fuel (+ (* 4 XLEN) 7)
+  #:fuel (+ (* 4 XLEN) 2)
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -288,7 +288,7 @@
  (rv-verify
   #:name "SRLI"
   #:init-pc SRLI-PC
-  #:fuel (+ (* 14 XLEN) 10)
+  #:fuel (+ (* 8 XLEN) 9)
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -301,7 +301,7 @@
  (rv-verify
   #:name "SRAI"
   #:init-pc SRAI-PC
-  #:fuel (+ (* 14 XLEN) 13)
+  #:fuel (+ (* 8 XLEN) 12)
   #:microcode microcode
   #:solver (bitwuzla)
   #:spec (λ (res)
@@ -314,7 +314,7 @@
 (rv-verify
  #:name "XORI"
  #:init-pc XORI-PC
- #:fuel (+ 6 (* 15 XLEN))
+ #:fuel (+ 6 (* 11 XLEN))
  #:microcode microcode
  #:solver (bitwuzla)
  #:spec (λ (res)
@@ -325,7 +325,7 @@
 (rv-verify
  #:name "ANDI"
  #:init-pc ANDI-PC
- #:fuel (+ 6 (* 15 XLEN))
+ #:fuel (+ 6 (* 11 XLEN))
  #:microcode microcode
  #:solver (bitwuzla)
  #:spec (λ (res)
@@ -336,7 +336,7 @@
 (rv-verify
  #:name "ORI"
  #:init-pc ORI-PC
- #:fuel (+ 6 (* 15 XLEN))
+ #:fuel (+ 6 (* 11 XLEN))
  #:microcode microcode
  #:solver (bitwuzla)
  #:spec (λ (res)
